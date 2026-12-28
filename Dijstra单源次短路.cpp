@@ -1,8 +1,9 @@
 #include<bits/stdc++.h>
 using namespace std;
+const int N=5010;
 
-int n,m,d[5010][2];
-vector<pair<int,int>> e[5010];
+int n,m,d[N][2];
+vector<pair<int,int>> e[N];
 set<pair<int,int>> s;
 
 void dij(){

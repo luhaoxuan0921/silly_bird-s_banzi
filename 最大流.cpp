@@ -14,16 +14,15 @@ template<typename T> struct FlowGraph{
 		T f;
 	}e[E+E];
 
-	void add_edge(int u,int v,T f){
+	void add_edge(int u,int v,T f,T f2=0){
 		e[etot]={v,head[u],f},head[u]=etot++;
-		e[etot]={u,head[v],0},head[v]=etot++;
+		e[etot]={u,head[v],f2},head[v]=etot++;
 	}
 
 	bool bfs(){
-		for(int i=1;i<=vtot;i++){
-			dis[i]=0;
+		memset(dis+1,0,vtot*sizeof(int));
+		for(int i=1;i<=vtot;i++)
 			cur[i]=head[i];
-		}
 		queue<int> q;
 		q.push(s);
 		dis[s]=1;
@@ -85,5 +84,3 @@ int main(){
 	}
 	printf("%lld\n",g.dinic());
 }
-
-// yei !!! cheng gong chao wan le zui da liu ban zi !!!

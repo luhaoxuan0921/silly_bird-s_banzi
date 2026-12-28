@@ -1,10 +1,8 @@
 #include<bits/stdc++.h>
 using namespace std;
 using ll=long long;
-const int N=2e5+10;
-struct Sgtr{
-	ll v,t;
-};
+const int N=2e5+5;
+struct Sgtr{ll v,t;};
 
 int n,q;
 ll a[N];
@@ -55,16 +53,16 @@ void lc(int id,int l,int r,int ql,int qr,ll d){
 	upp(id);
 }
 
-ll query(int id,int l,int r,int ql,int qr){
+ll qry(int id,int l,int r,int ql,int qr){
 	if(l==ql&&r==qr)
 		return s[id].v;
 	down(id);
 	int mid=(l+r)>>1;
 	if(qr<=mid)
-		return query(2*id,l,mid,ql,qr);
+		return qry(2*id,l,mid,ql,qr);
 	else if(ql>mid)
-		return query(2*id+1,mid+1,r,ql,qr);
-	else return max(query(2*id,l,mid,ql,mid),query(2*id+1,mid+1,r,mid+1,qr));
+		return qry(2*id+1,mid+1,r,ql,qr);
+	return max(qry(2*id,l,mid,ql,mid),qry(2*id+1,mid+1,r,mid+1,qr));
 }
 
 int main(){
@@ -84,7 +82,7 @@ int main(){
 		}else{
 			int l,r;
 			scanf("%d%d",&l,&r);
-			auto ans=query(1,1,n,l,r);
+			auto ans=qry(1,1,n,l,r);
 			printf("%lld\n",ans);
 		}
 	}

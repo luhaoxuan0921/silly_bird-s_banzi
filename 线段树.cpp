@@ -1,6 +1,6 @@
 #include<bits/stdc++.h>
 using namespace std;
-const int N=200010;
+const int N=2e5+5;
 struct Sgtr{int v;};
 
 int n,q,a[N];
@@ -32,15 +32,15 @@ void change(int id,int l,int r,int u,int us){
 	upp(id);
 }
 
-int query(int id,int l,int r,int ql,int qr){
+int qry(int id,int l,int r,int ql,int qr){
 	if(l==ql&&r==qr)
 		return s[id].v;
 	int mid=(l+r)>>1;
 	if(qr<=mid)
-		return query(2*id,l,mid,ql,qr);
+		return qry(2*id,l,mid,ql,qr);
 	else if(ql>mid)
-		return query(2*id+1,mid+1,r,ql,qr);
-	return min(query(2*id,l,mid,ql,mid),query(2*id+1,mid+1,r,mid+1,qr));
+		return qry(2*id+1,mid+1,r,ql,qr);
+	return min(qry(2*id,l,mid,ql,mid),qry(2*id+1,mid+1,r,mid+1,qr));
 }
 
 int main(){
@@ -59,7 +59,7 @@ int main(){
 		}else{
 			int l,r;
 			scanf("%d%d",&l,&r);
-			auto ans=query(1,1,n,l,r);
+			auto ans=qry(1,1,n,l,r);
 			printf("%d\n",ans);
 		}
 	}
