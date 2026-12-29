@@ -6,8 +6,8 @@ const int E=5e3+5;
 
 template<typename T> struct FlowGraph{
 	int s,t,vtot;
-	int head[V],etot;
-	int dis[V],cur[V];
+	int head[V],cur[V],etot;
+	int dis[V];
 
 	struct Edge{
 		int v,nxt;
